@@ -1,39 +1,78 @@
 {
   // ---------- Scroll-driven hook chat ----------
-  const hookItems = [...document.querySelectorAll('#hook-thread > *')];
+  // Scroll position maps to a continuous "progress" through the conversation.
+  // Bot replies are preceded by a typing bubble. The message stack slides with a
+  // CSS transform (not scrollTop), so it moves smoothly both down and back up.
+  const thread = document.getElementById('hook-thread');
+  const hookItems = [...thread.children];
+  const stack = document.createElement('div');
+  stack.className = 'stack';
+  hookItems.forEach(el => stack.appendChild(el));
+  const typing = document.createElement('p');
+  typing.className = 'typing';
+  typing.setAttribute('aria-hidden', 'true');
+  typing.innerHTML = '<i></i><i></i><i></i>';
+  stack.appendChild(typing);
+  thread.appendChild(stack);
+
   const stepsBox = document.getElementById('hook-steps');
   const statusEl = document.getElementById('hook-status');
-  hookItems.forEach((_, i) => {
+  hookItems.forEach(() => {
     const s = document.createElement('div');
     s.className = 'step';
-    s.dataset.i = i;
     stepsBox.appendChild(s);
   });
-  let shownUpTo = -1;
-  let typingTimer;
-  const showHookUpTo = n => {
-    if (n === shownUpTo) return;
-    hookItems.forEach((el, i) => el.classList.toggle('shown', i <= n));
-    const newest = hookItems[n];
-    if (n > shownUpTo && newest && newest.classList.contains('bot')) {
-      statusEl.textContent = 'typing…';
-      clearTimeout(typingTimer);
-      typingTimer = setTimeout(() => { statusEl.textContent = 'online'; }, 900);
+  const stepEls = [...stepsBox.children];
+  const TYPE_END = 0.55; // share of a bot step spent "typing"
+
+  const progress = () => {
+    const mid = innerHeight * 0.55;
+    const first = stepEls[0].getBoundingClientRect();
+    const h = first.height || 1;
+    return Math.max(0, Math.min(hookItems.length, (mid - first.top) / h + 1));
+  };
+
+  let last = '';
+  const render = () => {
+    const p = progress();
+    const k = Math.min(hookItems.length - 1, Math.floor(p)); // newest item index (0-based)
+    const f = p - Math.floor(p);                              // how far into the next item
+    const next = hookItems[k + 1];
+    const nextIsBot = next && next.classList.contains('bot');
+    const isTyping = p < hookItems.length && nextIsBot && f > 0.15 && f < TYPE_END;
+    const nextVisible = next && (nextIsBot ? f >= TYPE_END : f > 0.35);
+    const key = `${k}|${isTyping}|${nextVisible}`;
+
+    if (key !== last) {
+      last = key;
+      hookItems.forEach((el, i) => {
+        const on = i <= k || (i === k + 1 && nextVisible);
+        if (on && !el.classList.contains('shown')) el.classList.add('shown', 'enter');
+        if (!on) el.classList.remove('shown', 'enter');
+      });
+      if (isTyping) stack.insertBefore(typing, next); else typing.remove();
+      typing.classList.toggle('shown', isTyping);
+      statusEl.textContent = isTyping ? 'typing…' : 'online';
+
+      // slide the stack so the newest bubble sits at the bottom of the screen
+      const visible = [...stack.children].filter(el => el.classList.contains('shown'));
+      const lastEl = visible[visible.length - 1];
+      const bottom = lastEl ? lastEl.offsetTop + lastEl.offsetHeight : 0;
+      const room = thread.clientHeight;
+      stack.style.transform = `translateY(${Math.round(room - bottom)}px)`;
+      requestAnimationFrame(() => hookItems.forEach(el => el.classList.remove('enter')));
     }
-    shownUpTo = n;
-    const t = document.getElementById('hook-thread');
-    requestAnimationFrame(() => t.scrollTo({ top: t.scrollHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   };
-  showHookUpTo(0);
-  const stepEls = [...stepsBox.querySelectorAll('.step')];
-  const syncHook = () => {
-    const mid = innerHeight / 2;
-    let n = 0;
-    stepEls.forEach((s, i) => { if (s.getBoundingClientRect().top < mid) n = i; });
-    showHookUpTo(n);
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; render(); });
   };
-  addEventListener('scroll', syncHook, { passive: true });
-  syncHook();
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => { last = ''; render(); });
+  render();
 
   // ---------- Replika timeline (all facts: De Freitas et al., 2024) ----------
   // position = % along Jan 15 – Mar 31, 2023 (75 days)
