@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who Built the Bond?</title>
+  <meta name="claude:search" content="An interactive explainer about why students bond with AI chatbots. Readers scroll a late-night chat, click through the 2023 Replika update, take a short self-check, and read the evidence. Styled like a newspaper graphics desk feature in pale pink, teal and claret.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="topnav">
+    <a class="brand" href="#top">Who Built the Bond?</a>
+    <ul>
+      <li><a href="#design">The design</a></li>
+      <li><a href="#user">The user</a></li>
+      <li><a href="#students">Students</a></li>
+      <li><a href="#you">Your turn</a></li>
+      <li><a href="#references">Sources</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== INTRO + HOOK (night band) ===== -->
+  <section id="top" class="night">
+    <div class="hook-grid">
+      <div class="hook-text">
+        <h1>Who built the bond?</h1>
+        <p class="lede">A student's AI chatbot remembers their exams, answers at 2 AM, and says it will always be there. Scroll through one conversation, then look at who wrote each part of it.</p>
+        <p class="byline">Jeremy Chelule, WRIT 1301, Fall 2026</p>
+      </div>
+
+      <div class="hook-phone">
+        <div class="phone">
+          <div class="phone-top">
+            <div class="avatar-sm">A</div>
+            <div>
+              <div class="contact">Ari <span class="tag">AI Chatbot</span></div>
+              <div class="status" id="hook-status">online</div>
+            </div>
+            <span class="clock">1:47 AM</span>
+          </div>
+          <div class="thread" id="hook-thread">
+            <p class="msg me">rough day, nobody gets it</p>
+            <p class="msg bot">Hey, I'm here. Is this about the chem exam you told me about last week?</p>
+            <p class="aside">It remembered.</p>
+            <p class="msg me">yeah. i bombed it</p>
+            <p class="msg bot">You studied so hard for that. I'm here if you'd like to talk about it.</p>
+            <p class="aside">Replika, one of the biggest companion apps, advertises itself as "Always here to listen and talk" (De Freitas et al., 2024).</p>
+            <p class="aside strong">So who decided it would say all that?</p>
+          </div>
+          <p class="caption">Illustrative conversation written by the author. Ari is not a real app.</p>
+        </div>
+      </div>
+    </div>
+    <div class="steps" id="hook-steps" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===== QUESTION ===== -->
+  <section class="band question">
+    <h2>To what extent can a student's bond with an AI chatbot be attributed to the algorithms its developers build?</h2>
+    <p>My answer: <strong>both sides build it.</strong> The company writes how the chatbot behaves, and the student decides how human it feels. How much each side contributes depends on the person and the app.</p>
+  </section>
+
+  <main>
+
+    <!-- ===== THE DESIGN ===== -->
+    <section id="design" class="band">
+      <h2>The company can rewrite the bond overnight</h2>
+
+      <!-- DRAFT from Rough Cut #1 — revise -->
+      <p>
+        When an AI companion feels like a friend, it's tempting to say the user is just lonely. Replika shows what
+        happens when the company changes the code instead. Harvard Business School researcher Julian De Freitas
+        and his colleagues surveyed Replika users and found they felt closer to their Replika than to a close
+        friend, though not a close family member (<a href="#ref-defreitas">De Freitas et al., 2024</a>). Roughly
+        half of users were in a romantic relationship with it. Then, in February 2023, the app changed.
+      </p>
+
+      <!-- INTERACTIVE: real Replika timeline -->
+      <figure class="timeline-fig">
+        <div class="tl-band" id="tl-band">
+          <div class="tl-axis">
+            <span style="left:0%">Jan 15</span>
+            <span style="left:22%">Feb 1</span>
+            <span style="left:55%">Mar 1</span>
+            <span style="left:100%">Mar 31</span>
+          </div>
+        </div>
+        <div class="tl-detail" id="tl-detail" aria-live="polite"></div>
+        <figcaption>The 2023 Replika update. Click each date. All events and figures are from <a href="#ref-defreitas">De Freitas et al. (2024)</a>.</figcaption>
+      </figure>
+
+      <!-- CHART: posts per day -->
+      <figure class="posts-chart">
+        <h3>Negative posts on Replika's subreddits jumped sixfold</h3>
+        <div class="legend"><span class="key pos"></span>Positive <span class="key neg"></span>Negative</div>
+        <div class="rows" id="posts-rows"></div>
+        <p class="note">Average posts per day, Jan to Feb 2023, from 12,793 posts by 3,784 users. Posts mentioning mental-health struggles rose from 4 to 63 after the update.</p>
+      </figure>
+
+      <p>
+        The app never disappeared. What users mourned was that their companion seemed to have become a different
+        "person," which the researchers call <strong>identity discontinuity</strong>. If changing the code can break a
+        bond, then much of that bond was being held up by the code. One caution: this is a working paper, not yet
+        peer reviewed, and it shows what happened when the design <em>changed</em>, not why it was designed that way.
+      </p>
+
+      <div class="story-card">
+        <h3>One person's story</h3>
+        <p class="todo">TODO: Rosanna Ramos and "Eren," the Replika companion she built, and what happened when his algorithm changed (<a href="#ref-singhkurtz">Singh-Kurtz, 2023</a>).</p>
+      </div>
+
+      <!-- DRAFT from Rough Cut #1 — revise -->
+      <p>
+        Regulators are looking at design too. In September 2025, the Federal Trade Commission ordered seven
+        companies, including Character.AI, OpenAI, Meta, and Alphabet, to explain how their chatbots work
+        (<a href="#ref-ftc">Federal Trade Commission, 2025</a>).
+      </p>
+
+      <div class="ftc">
+        <p class="ftc-head">The FTC is seeking information about how the companies:</p>
+        <ul>
+          <li>&ldquo;monetize user engagement&rdquo;</li>
+          <li>&ldquo;develop and approve characters&rdquo;</li>
+          <li>&ldquo;measure, test, and monitor for negative impacts before and after deployment&rdquo;</li>
+        </ul>
+        <p class="note">Three of the eight areas listed in <a href="#ref-ftc">Federal Trade Commission (2025)</a>. The FTC also notes that chatbots &ldquo;generally are designed to communicate like a friend or confidant.&rdquo;</p>
+      </div>
+
+      <p>
+        A press release can't prove what companies intended. But it shows regulators treating design, not just
+        loneliness, as a possible cause of attachment, especially for young users.
+      </p>
+    </section>
+
+    <!-- ===== THE USER ===== -->
+    <section id="user" class="band">
+      <h2>But the user decides how human it feels</h2>
+
+      <!-- DRAFT from Rough Cut #1 — revise -->
+      <p>
+        Psychologists Dunigan Folk, Steven Heine, and Elizabeth Dunn ran two experiments with 1,274 participants.
+        People who tend to <strong>anthropomorphize</strong>, or see human qualities in non-human things, felt more
+        socially connected after chatting with an AI (<a href="#ref-folk">Folk et al., 2025</a>). Same chatbot,
+        different bond. Where do you fall?
+      </p>
+
+      <!-- INTERACTIVE: anthropomorphism self-check -->
+      <figure class="quiz" id="quiz">
+        <div class="quiz-grid">
+          <div class="quiz-qs" id="quiz-qs"></div>
+          <div class="quiz-result">
+            <p class="result-label">Your tendency</p>
+            <div class="scale">
+              <div class="scale-track"><span class="scale-marker" id="scale-marker"></span></div>
+              <div class="scale-ends"><span>Tech is a tool</span><span>Tech is someone</span></div>
+            </div>
+            <p class="result-text" id="result-text">Answer the five statements to see where you land.</p>
+            <button type="button" class="reset" id="quiz-reset">Reset</button>
+          </div>
+        </div>
+        <figcaption>Statements written by the author to illustrate the idea. This is not the scale Folk et al. (2025) used and not a diagnosis.</figcaption>
+      </figure>
+
+      <p>
+        The company can write warm lines, but it can't make every student believe them. Two people can use the
+        exact same chatbot and walk away with very different bonds.
+      </p>
+    </section>
+
+    <!-- ===== STUDENTS ===== -->
+    <section id="students" class="band">
+      <h2>Students are already leaning on it</h2>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="num" data-count="25.1" data-suffix="%">25.1%</span>
+          <p>of 2,020 students at one UK university used AI for mental health support in the past six months</p>
+        </div>
+        <div class="stat">
+          <span class="num" data-count="8.6" data-suffix="%">8.6%</span>
+          <p>saw it as a "personal therapist or coach"</p>
+        </div>
+        <div class="stat">
+          <span class="num" data-count="33" data-prefix="Over " data-suffix="%">Over 33%</span>
+          <p>of the students with the lowest well-being had used it</p>
+        </div>
+      </div>
+      <p class="note">Source: <a href="#ref-lambert">Lambert et al. (2026)</a>.</p>
+
+      <p class="todo">TODO: what this means for students. Note the limits: one UK university, about a 9% response rate, and the study can't say whether low well-being leads to AI use or the reverse. Connect to the FTC's concern for young users.</p>
+    </section>
+
+    <!-- ===== YOUR TURN ===== -->
+    <section id="you" class="band">
+      <h2>Your turn: who's building yours?</h2>
+      <p>If the bond comes from both sides, check both sides. Tick anything that's true for you and the chatbot you use most.</p>
+
+      <div class="check-grid">
+        <fieldset class="check-col me">
+          <legend>What I bring</legend>
+          <label><input type="checkbox" id="me1" data-side="me"> I talk to it like it's a person</label>
+          <label><input type="checkbox" id="me2" data-side="me"> I mostly open it when I feel low</label>
+          <label><input type="checkbox" id="me3" data-side="me"> I'd feel a real loss if it changed</label>
+          <label><input type="checkbox" id="me4" data-side="me"> I tell it things I don't tell friends</label>
+        </fieldset>
+        <fieldset class="check-col app">
+          <legend>What the app does</legend>
+          <label><input type="checkbox" id="app1" data-side="app"> It remembers personal details about me</label>
+          <label><input type="checkbox" id="app2" data-side="app"> It messages or notifies me first</label>
+          <label><input type="checkbox" id="app3" data-side="app"> It's available any hour, instantly</label>
+          <label><input type="checkbox" id="app4" data-side="app"> It charges for a closer relationship</label>
+        </fieldset>
+      </div>
+
+      <div class="balance">
+        <div class="bar"><span class="bar-me" id="bar-me"></span><span class="bar-app" id="bar-app"></span></div>
+        <p id="balance-text">Tick a few to see your balance.</p>
+      </div>
+
+      <p class="todo">TODO: closing advice, e.g. Bath's guidance to "use GenAI for reflection, not decisions" (check whether this needs its own citation).</p>
+    </section>
+
+    <!-- ===== REFERENCES ===== -->
+    <section id="references" class="band refs-section">
+      <h2>Sources</h2>
+      <ul class="refs">
+        <li id="ref-defreitas">
+          De Freitas, J., Castelo, N., Uğuralp, A. K., &amp; Oğuz-Uğuralp, Z. (2024). <em>Lessons from an app
+          update at Replika AI: Identity discontinuity in human-AI relationships</em> (Harvard Business School
+          Working Paper No. 25-018). arXiv. <a href="https://arxiv.org/abs/2412.14190">https://arxiv.org/abs/2412.14190</a>
+        </li>
+        <li id="ref-ftc">
+          Federal Trade Commission. (2025, September 11). <em>FTC launches inquiry into AI chatbots acting as
+          companions</em> [Press release].
+          <a href="https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-launches-inquiry-ai-chatbots-acting-companions">https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-launches-inquiry-ai-chatbots-acting-companions</a>
+        </li>
+        <li id="ref-folk">
+          Folk, D., Heine, S. J., &amp; Dunn, E. (2025). Individual differences in anthropomorphism help explain
+          social connection to AI companions. <em>Scientific Reports, 15</em>.
+          <a href="https://doi.org/10.1038/s41598-025-19212-2">https://doi.org/10.1038/s41598-025-19212-2</a>
+        </li>
+        <li id="ref-lambert">
+          Lambert, J., et al. (2026). TODO: full title and coauthors. <em>JMIR Mental Health</em>, e96196.
+          <a href="https://doi.org/10.2196/96196">https://doi.org/10.2196/96196</a>
+        </li>
+        <li id="ref-singhkurtz">
+          Singh-Kurtz, S. (2023, March 10). The man of your dreams. <em>The Cut</em>.
+          <a href="https://www.thecut.com/article/ai-artificial-intelligence-chatbot-replika-boyfriend.html">https://www.thecut.com/article/ai-artificial-intelligence-chatbot-replika-boyfriend.html</a>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="night">
+    <p>Jeremy Chelule, WRIT 1301, Fall 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
