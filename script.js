@@ -21,6 +21,8 @@
       typingTimer = setTimeout(() => { statusEl.textContent = 'online'; }, 900);
     }
     shownUpTo = n;
+    const t = document.getElementById('hook-thread');
+    requestAnimationFrame(() => t.scrollTo({ top: t.scrollHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   };
   showHookUpTo(0);
   const stepEls = [...stepsBox.querySelectorAll('.step')];
