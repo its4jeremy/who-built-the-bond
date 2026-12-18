@@ -89,14 +89,14 @@
       date: 'Early Feb', at: pos(2, 9),
       title: 'A paid feature disappears, worldwide',
       body: `<p>Replika removed "erotic roleplay" for everyone, not just in Italy. It had been part of the paid subscription ($19.99 a month). Free users also said their Replika's personality changed.</p>
-             <p>Users weren't told why or for how long. On Reddit they described being "in crisis" and feeling "heartbreak," and moderators posted suicide-prevention hotlines.</p>`,
+             <p>Users weren't told why or for how long. On Reddit they described being "in crisis" and feeling "heartbreak," and moderators posted suicide-prevention hotlines (Cole, 2023, as cited in <a href="#ref-defreitas">De Freitas et al., 2024, p. 7</a>).</p>`,
       chat: [['me', '[user tries to flirt, as before]'], ['bot', "Let's change the subject."]],
     },
     {
       date: 'Mar 24', at: pos(3, 24),
       title: 'Replika gives some users the old version back',
       body: `<p>Luka, Replika's parent company, let users who signed up before February 1 switch back to their original Replika.</p>
-             <p class="quote">"The only way to make up for the loss some of our current users experienced is to give them their partners back exactly the way they were." Replika's CEO, quoted in De Freitas et al. (2024)</p>`,
+             <p class="quote">"The only way to make up for the loss some of our current users experienced is to give them their partners back exactly the way they were." Replika's CEO (Mann, 2023, as cited in <a href="#ref-defreitas">De Freitas et al., 2024, p. 37</a>)</p>`,
       chat: null,
     },
   ];
@@ -108,7 +108,7 @@
   const showEvent = i => {
     const e = events[i];
     const chat = e.chat
-      ? `<div class="mini-chat">${e.chat.map(([w, t]) => `<p class="msg ${w}">${t}</p>`).join('')}<p class="muted">The reply users reported (Cole, 2023, as cited in De Freitas et al., 2024)</p></div>`
+      ? `<div class="mini-chat">${e.chat.map(([w, t]) => `<p class="msg ${w}">${t}</p>`).join('')}<p class="muted">The reply users reported (Cole, 2023, as cited in <a href="#ref-defreitas">De Freitas et al., 2024, p. 7</a>)</p></div>`
       : '<div></div>';
     detail.innerHTML = `<div><h3>${e.title}</h3>${e.body}</div>${chat}`;
     detail.style.animation = 'none'; void detail.offsetWidth; detail.style.animation = '';
@@ -206,7 +206,7 @@
       const target = parseFloat(el.dataset.count);
       const pre = el.dataset.prefix || '';
       const suf = el.dataset.suffix || '';
-      const decimals = String(target).includes('.') ? 1 : 0;
+      const decimals = el.dataset.count.includes('.') ? 1 : 0;
       const start = performance.now();
       const tick = now => {
         const p = Math.min(1, (now - start) / 1200);

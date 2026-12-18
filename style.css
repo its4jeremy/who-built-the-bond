@@ -227,3 +227,11 @@ footer p { margin: 0; font: .75rem var(--mono); text-transform: uppercase; lette
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.closer { font: 400 clamp(1.6rem, 3.6vw, 2.2rem)/1.15 var(--display); letter-spacing: -.3px; border-top: 2px solid var(--black); padding-top: 16px; margin-top: 2rem; }
+
+/* source links: blue = opens the original source; ink = jumps to the reference list */
+.src { color: #04679b; }
+.src:hover, .src:focus-visible { color: var(--black); }
+.phone a, .mini-chat a { color: inherit; }
+.phone a:hover, .mini-chat a:hover { color: #fff; }
+.refs li { scroll-margin-top: calc(var(--nav-h) + 16px); }

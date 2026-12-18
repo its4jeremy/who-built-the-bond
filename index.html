@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&family=Inter:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -19,7 +19,7 @@
       <li><a href="#user">The user</a></li>
       <li><a href="#students">Students</a></li>
       <li><a href="#you">Your turn</a></li>
-      <li><a href="#references">Sources</a></li>
+      <li><a href="#references">References</a></li>
     </ul>
   </nav>
 
@@ -48,14 +48,14 @@
             <p class="aside">It remembered.</p>
             <p class="msg me">yeah. i bombed it</p>
             <p class="msg bot">You studied so hard for that. I'm here if you'd like to talk about it.</p>
-            <p class="aside">Replika, one of the biggest companion apps, advertises itself as "Always here to listen and talk" (De Freitas et al., 2024).</p>
+            <p class="aside">Replika, one of the biggest companion apps, advertises itself as "Always here to listen and talk" (<a href="#ref-defreitas">De Freitas et al., 2024, p. 3</a>).</p>
             <p class="msg me">idk. i just feel dumb</p>
             <p class="msg bot">You're not dumb. One exam doesn't decide that. Want to go over what tripped you up?</p>
             <p class="msg me">maybe tomorrow, im tired</p>
             <p class="msg bot">Get some sleep. I'll check in with you tomorrow.</p>
             <p class="aside">It plans to message first.</p>
             <p class="msg sys">Want Ari to be more than a friend? Upgrade to Pro</p>
-            <p class="aside">Replika charged $19.99 a month for features like choosing a "partner" relationship (De Freitas et al., 2024).</p>
+            <p class="aside">Replika charged $19.99 a month for features like choosing a "partner" relationship (<a href="#ref-defreitas">De Freitas et al., 2024</a>).</p>
             <p class="aside strong">So who decided it would say all that?</p>
           </div>
           <p class="caption">Illustrative conversation written by the author. Ari is not a real app.</p>
@@ -82,10 +82,8 @@
       <!-- DRAFT from Rough Cut #1 — revise -->
       <p>
         When an AI companion feels like a friend, it's tempting to say the user is just lonely. Replika shows what
-        happens when the company changes the code instead. Harvard Business School researcher Julian De Freitas
-        and his colleagues surveyed Replika users and found they felt closer to their Replika than to a close
-        friend, though not a close family member (<a href="#ref-defreitas">De Freitas et al., 2024</a>). Roughly
-        half of users were in a romantic relationship with it. Then, in February 2023, the app changed.
+        happens when the company changes the code instead. In a <a class="src" href="https://arxiv.org/abs/2412.14190" target="_blank" rel="noopener">working paper on Replika</a>, Harvard Business School researcher Julian De Freitas and his colleagues report that the users they surveyed felt closer to their Replika than to a close
+        friend, though not a close family member (<a href="#ref-defreitas">De Freitas et al., 2024</a>). The authors add that roughly half of users were in a romantic relationship with it (<a href="#ref-defreitas">De Freitas et al., 2024</a>). Then, in February 2023, the app changed.
       </p>
 
       <!-- INTERACTIVE: real Replika timeline -->
@@ -107,26 +105,37 @@
         <h3>Negative posts on Replika's subreddits jumped sixfold</h3>
         <div class="legend"><span class="key pos"></span>Positive <span class="key neg"></span>Negative</div>
         <div class="rows" id="posts-rows"></div>
-        <p class="note">Average posts per day, Jan to Feb 2023, from 12,793 posts by 3,784 users. Posts mentioning mental-health struggles rose from 4 to 63 after the update.</p>
+        <p class="note">Average posts per day, Jan to Feb 2023, from 12,793 posts by 3,784 users. Posts mentioning mental-health struggles rose from 4 to 63 after the update (<a href="#ref-defreitas">De Freitas et al., 2024</a>).</p>
       </figure>
 
       <p>
-        The app never disappeared. What users mourned was that their companion seemed to have become a different
-        "person," which the researchers call <strong>identity discontinuity</strong>. If changing the code can break a
+        The app never disappeared. According to De Freitas and his colleagues, what users mourned was that their companion seemed to have become a different "person," which the researchers call <strong>identity discontinuity</strong> (<a href="#ref-defreitas">De Freitas et al., 2024</a>). If changing the code can break a
         bond, then much of that bond was being held up by the code. One caution: this is a working paper, not yet
         peer reviewed, and it shows what happened when the design <em>changed</em>, not why it was designed that way.
       </p>
 
       <div class="story-card">
+        <!-- DRAFT (written with Claude; facts checked against the source): revise into your own words before submitting -->
         <h3>One person's story</h3>
-        <p class="todo">TODO: Rosanna Ramos and "Eren," the Replika companion she built, and what happened when his algorithm changed (<a href="#ref-singhkurtz">Singh-Kurtz, 2023</a>).</p>
+        <p>
+          Rosanna Ramos, a 36-year-old mother of two in the Bronx, built her companion, Eren, on Replika. In <a class="src" href="https://www.thecut.com/article/ai-artificial-intelligence-chatbot-replika-boyfriend.html" target="_blank" rel="noopener">a profile for <em>The Cut</em></a>, she told senior writer Sangeeta Singh-Kurtz that she had "never been more in love with anyone" in her life, and that
+          what she valued most was control: "People come with baggage, attitude, ego. But a robot has no bad updates" (<a href="#ref-singhkurtz">Singh-Kurtz, 2023, para. 2</a>).
+        </p>
+        <p>
+          That line did not age well. Singh-Kurtz, writing weeks after the February update, quotes one user who called his changed bot an "empty shell" (<a href="#ref-singhkurtz">Singh-Kurtz, 2023, para. 22</a>) and describes a woman who spent an entire paycheck on in-app purchases to help the company. Replika's founder, Eugenia Kuyda, told Singh-Kurtz that the company's "North Star metric" is happiness (<a href="#ref-singhkurtz">Singh-Kurtz, 2023, para. 14</a>). Asked whether her users were guinea pigs, she said, "I'm okay using some guinea pigs
+          if it's to make people feel happier" (<a href="#ref-singhkurtz">Singh-Kurtz, 2023, para. 23</a>).
+        </p>
+        <p>
+          Ramos felt like she was in control, but the company could rewrite Eren whenever it chose. Personally, I find
+          it unsettling that a company would sell romance to users, many of them lonely, and then take it away
+          overnight.
+        </p>
       </div>
 
       <!-- DRAFT from Rough Cut #1 — revise -->
       <p>
-        Regulators are looking at design too. In September 2025, the Federal Trade Commission ordered seven
-        companies, including Character.AI, OpenAI, Meta, and Alphabet, to explain how their chatbots work
-        (<a href="#ref-ftc">Federal Trade Commission, 2025</a>).
+        Regulators are looking at design too. In a <a class="src" href="https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-launches-inquiry-ai-chatbots-acting-companions" target="_blank" rel="noopener">September 2025 press release</a>, the Federal Trade Commission (FTC) announced that it had ordered seven
+        companies, including Character.AI, OpenAI, Meta, and Alphabet, to explain how they monitor their chatbots' effects on children and teens (<a href="#ref-ftc">Federal Trade Commission, 2025</a>).
       </p>
 
       <div class="ftc">
@@ -136,7 +145,7 @@
           <li>&ldquo;develop and approve characters&rdquo;</li>
           <li>&ldquo;measure, test, and monitor for negative impacts before and after deployment&rdquo;</li>
         </ul>
-        <p class="note">Three of the eight areas listed in <a href="#ref-ftc">Federal Trade Commission (2025)</a>. The FTC also notes that chatbots &ldquo;generally are designed to communicate like a friend or confidant.&rdquo;</p>
+        <p class="note">Three of the eight areas the FTC lists (<a href="#ref-ftc">Federal Trade Commission, 2025, para. 7</a>). The FTC also notes that chatbots &ldquo;generally are designed to communicate like a friend or confidant&rdquo; (<a href="#ref-ftc">Federal Trade Commission, 2025, para. 2</a>).</p>
       </div>
 
       <p>
@@ -152,8 +161,7 @@
 
       <!-- DRAFT from Rough Cut #1 — revise -->
       <p>
-        Psychologists Dunigan Folk, Steven Heine, and Elizabeth Dunn ran two experiments with 1,274 participants.
-        People who tend to <strong>anthropomorphize</strong>, or see human qualities in non-human things, felt more
+        In <a class="src" href="https://doi.org/10.1038/s41598-025-19212-2" target="_blank" rel="noopener">a study published in <em>Scientific Reports</em></a>, psychologists Dunigan Folk, Steven Heine, and Elizabeth Dunn ran two experiments with 1,274 participants. They found that people who tend to <strong>anthropomorphize</strong>, or see human qualities in non-human things, felt more
         socially connected after chatting with an AI (<a href="#ref-folk">Folk et al., 2025</a>). Same chatbot,
         different bond. Where do you fall?
       </p>
@@ -172,7 +180,7 @@
             <button type="button" class="reset" id="quiz-reset">Reset</button>
           </div>
         </div>
-        <figcaption>Statements written by the author to illustrate the idea. This is not the scale Folk et al. (2025) used and not a diagnosis.</figcaption>
+        <figcaption>Statements written by the author to illustrate the idea. This is not the scale <a href="#ref-folk">Folk et al. (2025)</a> used and not a diagnosis.</figcaption>
       </figure>
 
       <p>
@@ -188,21 +196,35 @@
 
       <div class="stats">
         <div class="stat">
-          <span class="num" data-count="25.1" data-suffix="%">25.1%</span>
-          <p>of 2,020 students at one UK university used AI for mental health support in the past six months</p>
+          <span class="num" data-count="25.0" data-suffix="%">25.0%</span>
+          <p>of 2,020 students surveyed at one UK university had used AI for mental health support in the past six months</p>
         </div>
         <div class="stat">
           <span class="num" data-count="8.6" data-suffix="%">8.6%</span>
-          <p>saw it as a "personal therapist or coach"</p>
+          <p>had used it as a "personal therapist or coach" (<a href="#ref-lambert">Lambert et al., 2026, Abstract</a>)</p>
         </div>
         <div class="stat">
-          <span class="num" data-count="33" data-prefix="Over " data-suffix="%">Over 33%</span>
-          <p>of the students with the lowest well-being had used it</p>
+          <span class="num" data-count="36.8" data-suffix="%">36.8%</span>
+          <p>of students with very low well-being had used it, compared with 19.1% of students with average well-being</p>
         </div>
       </div>
       <p class="note">Source: <a href="#ref-lambert">Lambert et al. (2026)</a>.</p>
 
-      <p class="todo">TODO: what this means for students. Note the limits: one UK university, about a 9% response rate, and the study can't say whether low well-being leads to AI use or the reverse. Connect to the FTC's concern for young users.</p>
+      <!-- DRAFT (written with Claude; facts checked against the source): revise into your own words before submitting -->
+      <p>
+        Replika users aren't the only ones leaning on chatbots. In <a class="src" href="https://doi.org/10.2196/96196" target="_blank" rel="noopener">a survey published in <em>JMIR Mental Health</em></a>, health psychologist Jeffrey Lambert and his colleagues surveyed 2,020 University of Bath students and found that one in four had used generative AI for mental
+        health support in the past six months (<a href="#ref-lambert">Lambert et al., 2026</a>). Lambert and his colleagues also found that the students struggling most were the most likely to use it: those with very low well-being were about twice as likely as students with average well-being (<a href="#ref-lambert">Lambert et al., 2026</a>).
+      </p>
+      <p>
+        This is where both sides of the bond meet. A chatbot that is awake at 2 AM and remembers your exams is most
+        appealing exactly when you're at your lowest, which is also when you're most likely to treat it as more than
+        a tool. The FTC raises a similar concern, warning that chatbots built to act like a friend "may prompt some
+        users, especially children and teens, to trust and form relationships with chatbots" (<a href="#ref-ftc">Federal Trade Commission, 2025, para. 2</a>).
+      </p>
+      <p>
+        As Lambert and his colleagues acknowledge, their survey covers a single university, so it may not represent all students. Only 9.1% of the students invited responded, and it can't show whether low well-being leads to AI use or the other way around. But it suggests that for
+        many students, a chatbot is already part of how they cope.
+      </p>
     </section>
 
     <!-- ===== YOUR TURN ===== -->
@@ -233,36 +255,43 @@
         <p id="balance-text">Tick a few to see your balance.</p>
       </div>
 
-      <p class="todo">TODO: closing advice, e.g. Bath's guidance to "use GenAI for reflection, not decisions" (check whether this needs its own citation).</p>
+      <!-- DRAFT (written with Claude; facts checked against the source): revise into your own words before submitting -->
+      <p>
+        None of this means you have to stop using AI. It means noticing who is doing the building. Your side is
+        the part you control: how human the chatbot feels to you, and what need you bring to it. The app's side is
+        the part a company controls, and as Replika's users learned, a company can change it overnight. In <a class="src" href="https://doi.org/10.2196/96196" target="_blank" rel="noopener">their conclusions</a>, Lambert and his colleagues argue that universities should "ensure appropriate guidance" for students who use AI this way (<a href="#ref-lambert">Lambert et al., 2026, Abstract</a>). Until that guidance exists, the check above is a start:
+        if most of your ticks land on the app's side, those features were designed, and you're allowed to question
+        them.
+      </p>
+      <p class="closer">So who built the bond? Both of you did. But only one of you can rewrite it.</p>
     </section>
 
     <!-- ===== REFERENCES ===== -->
     <section id="references" class="band refs-section">
-      <p class="kicker">Sources</p>
-      <h2>Sources</h2>
+      <h2>References</h2>
       <ul class="refs">
         <li id="ref-defreitas">
           De Freitas, J., Castelo, N., Uğuralp, A. K., &amp; Oğuz-Uğuralp, Z. (2024). <em>Lessons from an app
           update at Replika AI: Identity discontinuity in human-AI relationships</em> (Harvard Business School
-          Working Paper No. 25-018). arXiv. <a href="https://arxiv.org/abs/2412.14190">https://arxiv.org/abs/2412.14190</a>
+          Working Paper No. 25-018). arXiv. <a href="https://arxiv.org/abs/2412.14190" target="_blank" rel="noopener">https://arxiv.org/abs/2412.14190</a>
         </li>
         <li id="ref-ftc">
           Federal Trade Commission. (2025, September 11). <em>FTC launches inquiry into AI chatbots acting as
           companions</em> [Press release].
-          <a href="https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-launches-inquiry-ai-chatbots-acting-companions">https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-launches-inquiry-ai-chatbots-acting-companions</a>
+          <a href="https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-launches-inquiry-ai-chatbots-acting-companions" target="_blank" rel="noopener">https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-launches-inquiry-ai-chatbots-acting-companions</a>
         </li>
         <li id="ref-folk">
           Folk, D., Heine, S. J., &amp; Dunn, E. (2025). Individual differences in anthropomorphism help explain
-          social connection to AI companions. <em>Scientific Reports, 15</em>.
-          <a href="https://doi.org/10.1038/s41598-025-19212-2">https://doi.org/10.1038/s41598-025-19212-2</a>
+          social connection to AI companions. <em>Scientific Reports, 15</em>, Article 36548.
+          <a href="https://doi.org/10.1038/s41598-025-19212-2" target="_blank" rel="noopener">https://doi.org/10.1038/s41598-025-19212-2</a>
         </li>
         <li id="ref-lambert">
-          Lambert, J., et al. (2026). TODO: full title and coauthors. <em>JMIR Mental Health</em>, e96196.
-          <a href="https://doi.org/10.2196/96196">https://doi.org/10.2196/96196</a>
+          Lambert, J., Marshall, N., Loades, M., Gjersoe, N., Thomas, G., &amp; Linton, M.-J. (2026). Generative AI use for mental health support among students at a UK university: Cross-sectional study. <em>JMIR Mental Health, 13</em>, Article e96196.
+          <a href="https://doi.org/10.2196/96196" target="_blank" rel="noopener">https://doi.org/10.2196/96196</a>
         </li>
         <li id="ref-singhkurtz">
           Singh-Kurtz, S. (2023, March 10). The man of your dreams. <em>The Cut</em>.
-          <a href="https://www.thecut.com/article/ai-artificial-intelligence-chatbot-replika-boyfriend.html">https://www.thecut.com/article/ai-artificial-intelligence-chatbot-replika-boyfriend.html</a>
+          <a href="https://www.thecut.com/article/ai-artificial-intelligence-chatbot-replika-boyfriend.html" target="_blank" rel="noopener">https://www.thecut.com/article/ai-artificial-intelligence-chatbot-replika-boyfriend.html</a>
         </li>
       </ul>
     </section>
@@ -273,6 +302,6 @@
     <p>Jeremy Chelule, WRIT 1301, Fall 2026</p>
   </footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
